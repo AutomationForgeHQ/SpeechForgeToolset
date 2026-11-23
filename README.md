@@ -1,10 +1,17 @@
+<!-- kovati:header -->
+<p align="center"><a href="https://kovati.dev/tools/speechforge/"><img src="https://raw.githubusercontent.com/AutomationForgeHQ/.github/main/profile/assets/speechforge.jpg" width="100%" alt="SpeechForge, part of Kovati" /></a></p>
+
+<p align="center"><b>Agent toolset for SpeechForge</b> · Part of <a href="https://kovati.dev"><b>Kovati</b></a>, production tools for Unreal games · <a href="https://kovati.dev/storytelling/">Storytelling</a><br />
+<a href="https://kovati.dev/tools/speechforge/">Product page</a> · <a href="https://docs.kovati.dev">Documentation</a> · <a href="https://kovati.dev/download/">Install with the Kovati Hub</a> · <a href="https://kovati.dev/discord">Discord</a></p>
+<!-- /kovati:header -->
+
 # SpeechForge Toolset
 
 [SpeechForge](https://github.com/AutomationForgeHQ/SpeechForge) exposed as native Model Context Protocol tools, so an agent
 can author speech banks, price them, generate audio and manage graduation without a human driving the
 editor.
 
-**Status: 0.2 — <!-- forge:tools -->45 tools<!-- /forge:tools --> and one skill.** First registered and driven live on 2026-08-11 with a
+**Status: 0.2 — <!-- forge:tools -->46 tools<!-- /forge:tools --> and one skill.** First registered and driven live on 2026-08-11 with a
 smaller surface; grown since as localisation and take-level tools shipped.
 
 Adapter only. Every function forwards to `USpeechForgeSubsystem` and adds nothing; all logic, state
@@ -25,7 +32,7 @@ rather than a framework.
 
 ## The tools
 
-<!-- forge:tools -->45 tools<!-- /forge:tools --> across eleven categories. Every row is grounded in the function's own doc comment.
+<!-- forge:tools -->46 tools<!-- /forge:tools --> across eleven categories. Every row is grounded in the function's own doc comment.
 
 ### Discovery
 

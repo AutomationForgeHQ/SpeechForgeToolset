@@ -221,6 +221,19 @@ public:
 	static FString OpenSpeechLibrary(const FString& BankPath, const FString& LineId);
 
 	/**
+	 * Show a bank in the Speech Library on a named page, with rows selected there.
+	 *
+	 * OpenSpeechLibrary always lands on Write. This reaches the rest: Cast (select a speaker to
+	 * cast), Produce (select lines to see what generating them costs), Perform, Localize, Ingest.
+	 *
+	 * @param BankPath The bank to show; empty keeps the current one.
+	 * @param Page Ingest, Cast, Write, Produce, Perform or Localize.
+	 * @param SelectIds Speaker ids on Cast, line ids on Write and Produce; "*" selects every line on Produce.
+	 */
+	UFUNCTION(meta = (AICallable), Category = "SpeechForge|Navigation")
+	static FString ShowSpeechLibraryPage(const FString& BankPath, const FString& Page, const TArray<FString>& SelectIds);
+
+	/**
 	 * What a bank was harvested from, as "<adapter>|<asset path>". Empty when it is its own source.
 	 *
 	 * The link back up the pipeline: a bank knows its script, so a panel showing lines can offer to
@@ -440,11 +453,11 @@ public:
 	 * Content path of the sound a line currently plays, or empty. Plumbing for reflection callers;
 	 * agents get the same fact, with more around it, from Get Speech Line Status.
 	 */
-	UFUNCTION()
+	UFUNCTION(meta = (AIIgnore))
 	static FString GetSpeechLineSoundPath(const FString& AssetPath, const FString& LineId);
 
 	/** Plumbing twin of Convert Speech Line for reflection callers. Agents: use Convert Speech Line. */
-	UFUNCTION()
+	UFUNCTION(meta = (AIIgnore))
 	static UToolCallAsyncResultSpeechString* ConvertSpeechLineByPath(
 		const FString& AssetPath,
 		const FString& LineId,
@@ -561,16 +574,16 @@ public:
 	 * use List Speech Takes, which is typed; this exists because reflection callers cannot read a
 	 * struct array back and a packed row is honest plumbing rather than a tool schema.
 	 */
-	UFUNCTION()
+	UFUNCTION(meta = (AIIgnore))
 	static TArray<FString> ListSpeechTakeRows(const FString& AssetPath, const FString& LineId);
 
 	/** Plumbing twin of Apply Speech Take: plain strings, because struct params do not survive
 	 *  reflection import. Agents: use Apply Speech Take. */
-	UFUNCTION()
+	UFUNCTION(meta = (AIIgnore))
 	static FString ApplySpeechTakeByPath(const FString& AssetPath, const FString& LineId, const FString& TakeId);
 
 	/** Plumbing twin of Generate Speech Take, for the same reason. Agents: use Generate Speech Take. */
-	UFUNCTION()
+	UFUNCTION(meta = (AIIgnore))
 	static UToolCallAsyncResultSpeechString* GenerateSpeechTakeByPath(const FString& AssetPath, const FString& LineId);
 
 	/**
@@ -589,7 +602,7 @@ public:
 	static UToolCallAsyncResultSpeechString* ConvertSpeechTake(const FSpeechLineHandle& Handle, FName TakeId);
 
 	/** Path-and-id twin of Convert Speech Take, for callers that cannot pass a struct. */
-	UFUNCTION(BlueprintCallable, Category = "SpeechForge|Takes")
+	UFUNCTION(meta = (AIIgnore), BlueprintCallable, Category = "SpeechForge|Takes")
 	static UToolCallAsyncResultSpeechString* ConvertSpeechTakeByPath(
 		const FString& AssetPath,
 		const FString& LineId,

@@ -8,6 +8,17 @@ not for the commit log.
 Headings are `## <x.y.z> — <date>`. Use `Added` / `Changed` / `Fixed` / `Compatibility` /
 `Known issues`, only the ones that apply.
 
+## 0.2.4 — unreleased
+
+### Added
+- `ShowSpeechLibraryPage`: an agent tool that opens the Speech Library on a bank's page of your choice, with lines selected.
+
+### Fixed
+- The editor no longer logs six "is not AICallable and will not be added as a Tool" errors at startup. Internal callbacks (`ListSpeechTakeRows`, `GetSpeechLineSoundPath` and the four `...ByPath` take helpers) are marked as not for agents.
+
+### Compatibility
+- Needs SpeechForge 0.2.4.
+
 ## 0.2.3 — 2026-10-04
 
 ### Changed

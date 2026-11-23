@@ -173,6 +173,25 @@ FString USpeechForgeToolset::OpenSpeechLibrary(const FString& BankPath, const FS
 		: FString::Printf(TEXT("Showing '%s' of %s in the Speech Library."), *LineId, *BankPath);
 }
 
+FString USpeechForgeToolset::ShowSpeechLibraryPage(const FString& BankPath, const FString& Page, const TArray<FString>& SelectIds)
+{
+	USpeechForgeSubsystem* Subsystem = GetSubsystemChecked();
+	if (!Subsystem)
+	{
+		return FString();
+	}
+
+	TArray<FName> Ids;
+	for (const FString& Id : SelectIds)
+	{
+		Ids.Add(FName(*Id));
+	}
+	Subsystem->ShowLibraryPage(BankPath, Page, Ids);
+
+	return FString::Printf(TEXT("Showing %s on the %s page, %d id(s) selected."),
+		BankPath.IsEmpty() ? TEXT("the current bank") : *BankPath, *Page, Ids.Num());
+}
+
 FString USpeechForgeToolset::GetSpeechBankSource(const FString& BankPath)
 {
 	USpeechForgeSubsystem* Subsystem = GetSubsystemChecked();
