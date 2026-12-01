@@ -8,7 +8,7 @@ not for the commit log.
 Headings are `## <x.y.z> — <date>`. Use `Added` / `Changed` / `Fixed` / `Compatibility` /
 `Known issues`, only the ones that apply.
 
-## 0.2.4 — unreleased
+## 0.2.4 — 2026-12-01
 
 ### Added
 - `ShowSpeechLibraryPage`: an agent tool that opens the Speech Library on a bank's page of your choice, with lines selected.
